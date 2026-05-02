@@ -1,0 +1,577 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ═══════════════════════════════════════════════
+   CONSTANT TOKENS — always-dark, for text over photo backgrounds.
+══════════════════════════════════════════════ */
+:root {
+  --gis-nav-hero-text: rgba(255, 255, 255, 0.85);
+
+  --gis-text-on-image:        #ffffff;
+  --gis-text-muted-on-image:  rgba(255, 255, 255, 0.70);
+  --gis-text-subtle-on-image: rgba(255, 255, 255, 0.40);
+  --gis-border-on-image:      rgba(255, 255, 255, 0.12);
+
+  /* WhatsApp */
+  --whatsapp-green:       #25D366;
+  --whatsapp-green-hover: #128C7E;
+  --whatsapp-text:        #ffffff;
+
+  /* Admin preview panel */
+  --preview-surface-dark:  rgba(255, 255, 255, 0.04);
+  --preview-border-dark:   rgba(255, 255, 255, 0.08);
+  --preview-surface-light: rgba(0, 0, 0, 0.03);
+  --preview-border-light:  rgba(0, 0, 0, 0.08);
+  --preview-btn-text-dark-bg: #FAFAFA;
+  --preview-btn-text-light-bg: #080808;
+  --gis-success: #22c55e;
+
+  /* Scrim ramp */
+  --gis-scrim-92: rgba(0, 0, 0, 0.92);
+  --gis-scrim-80: rgba(0, 0, 0, 0.80);
+  --gis-scrim-65: rgba(0, 0, 0, 0.65);
+  --gis-scrim-55: rgba(0, 0, 0, 0.55);
+  --gis-scrim-45: rgba(0, 0, 0, 0.45);
+  --gis-scrim-35: rgba(0, 0, 0, 0.35);
+  --gis-scrim-25: rgba(0, 0, 0, 0.25);
+  --gis-scrim-10: rgba(0, 0, 0, 0.10);
+  --gis-scrim-0:  rgba(0, 0, 0, 0);
+}
+
+/* ═══════════════════════════════════════════════
+   BRAND TOKENS — overridden at runtime via ThemeContext
+══════════════════════════════════════════════ */
+:root {
+  /* Electric blue / cyan as primary accent */
+  --brand-primary:    #D3A806;
+  --brand-secondary:  #941709;
+  --brand-accent:     #D3A806;
+  --brand-bg-light:   #F0F4F8;
+  --brand-bg-dark:    #050A14;
+  --brand-text-light: #0A0F1A;
+  --brand-text-dark:  #E8F1FF;
+  --brand-logo-url:   none;
+}
+
+/* ═══════════════════════════════════════════════
+   DARK THEME (default)
+══════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  --button-outline: rgba(255,255,255, .08);
+  --badge-outline:  rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  /* Page surfaces — deep navy / charcoal */
+  --gis-bg:         var(--brand-bg-dark);
+  --gis-surface:    #080F1E;
+  --gis-surface-2:  #0D1628;
+  --gis-border:     rgba(211, 168, 6, 0.10);
+  --gis-overlay-from: rgba(5,10,20,0.97);
+  --gis-overlay-mid:  rgba(5,10,20,0.65);
+  --gis-overlay-to:   rgba(5,10,20,0.10);
+
+  /* Text */
+  --gis-text:        var(--brand-text-dark);
+  --gis-text-muted:  rgba(232, 241, 255, 0.50);
+  --gis-text-subtle: rgba(232, 241, 255, 0.25);
+
+  /* Brand accents */
+  --gis-gold:       var(--brand-primary);
+  --gis-gold-hover: color-mix(in srgb, var(--brand-primary) 80%, white 20%);
+  --gis-red:        var(--brand-secondary);
+
+  /* Brand accent (remapped to yellow) */
+  --gis-cyan:       #D3A806;
+  --gis-cyan-dim:   rgba(211, 168, 6, 0.15);
+  --gis-cyan-glow:  0 0 24px rgba(211, 168, 6, 0.35), 0 0 60px rgba(211, 168, 6, 0.12);
+
+  /* Shadcn tokens — dark navy palette */
+  --background: 218 74% 4%;
+  --foreground: 213 53% 93%;
+  --border: 210 60% 16%;
+  --card: 218 60% 7%;
+  --card-foreground: 213 53% 93%;
+  --card-border: 210 60% 14%;
+  --sidebar: 218 60% 7%;
+  --sidebar-foreground: 213 53% 93%;
+  --sidebar-border: 210 60% 14%;
+  --sidebar-primary: 197 100% 42%;
+  --sidebar-primary-foreground: 218 74% 4%;
+  --sidebar-accent: 210 60% 14%;
+  --sidebar-accent-foreground: 213 53% 93%;
+  --sidebar-ring: 197 100% 42%;
+  --popover: 218 60% 7%;
+  --popover-foreground: 213 53% 93%;
+  --popover-border: 210 60% 14%;
+  --primary: 197 100% 42%;
+  --primary-foreground: 218 74% 4%;
+  --secondary: 7 100% 40%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 210 60% 14%;
+  --muted-foreground: 213 30% 55%;
+  --accent: 197 100% 42%;
+  --accent-foreground: 218 74% 4%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 210 60% 14%;
+  --ring: 197 100% 42%;
+  --chart-1: 197 100% 42%;
+  --chart-2: 7 100% 40%;
+  --chart-3: 213 30% 55%;
+  --chart-4: 197 100% 55%;
+  --chart-5: 7 100% 55%;
+}
+
+/* ═══════════════════════════════════════════════
+   LIGHT THEME
+══════════════════════════════════════════════ */
+[data-theme="light"] {
+  --button-outline: rgba(0,0,0, .08);
+  --badge-outline:  rgba(0,0,0, .04);
+  --opaque-button-border-intensity: -9;
+
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .07);
+
+  --gis-bg:         var(--brand-bg-light);
+  --gis-surface:    #FFFFFF;
+  --gis-surface-2:  #E8EFF7;
+  --gis-border:     rgba(0, 120, 180, 0.10);
+  --gis-overlay-from: rgba(240,244,248,0.97);
+  --gis-overlay-mid:  rgba(240,244,248,0.65);
+  --gis-overlay-to:   rgba(240,244,248,0.10);
+
+  --gis-text:        var(--brand-text-light);
+  --gis-text-muted:  rgba(10,15,26,0.55);
+  --gis-text-subtle: rgba(10,15,26,0.30);
+
+  --gis-gold:       var(--brand-primary);
+  --gis-gold-hover: color-mix(in srgb, var(--brand-primary) 85%, black 15%);
+  --gis-red:        var(--brand-secondary);
+
+  --gis-cyan:       #D3A806;
+  --gis-cyan-dim:   rgba(211, 168, 6, 0.10);
+  --gis-cyan-glow:  0 0 20px rgba(211, 168, 6, 0.25);
+
+  --background: 208 40% 94%;
+  --foreground: 218 50% 7%;
+  --border: 210 30% 84%;
+  --card: 0 0% 100%;
+  --card-foreground: 218 50% 7%;
+  --card-border: 210 30% 84%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 218 50% 7%;
+  --sidebar-border: 210 30% 84%;
+  --sidebar-primary: 197 100% 36%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 208 40% 94%;
+  --sidebar-accent-foreground: 218 50% 7%;
+  --sidebar-ring: 197 100% 36%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 218 50% 7%;
+  --popover-border: 210 30% 84%;
+  --primary: 197 100% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 7 100% 40%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 208 40% 94%;
+  --muted-foreground: 213 20% 40%;
+  --accent: 197 100% 36%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 210 30% 84%;
+  --ring: 197 100% 36%;
+  --chart-1: 197 100% 36%;
+  --chart-2: 7 100% 40%;
+  --chart-3: 213 20% 40%;
+  --chart-4: 197 100% 50%;
+  --chart-5: 7 100% 55%;
+}
+
+:root {
+  --app-font-sans: 'Inter', 'Outfit', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: .375rem;
+  --shadow-2xs: 0px 2px 0px 0px rgba(0,0,0,0.2);
+  --shadow-xs:  0px 2px 0px 0px rgba(0,0,0,0.3);
+  --shadow-sm:  0px 2px 0px 0px rgba(0,0,0,0.4), 0px 1px 2px -1px rgba(0,0,0,0.2);
+  --shadow:     0px 2px 0px 0px rgba(0,0,0,0.4), 0px 1px 2px -1px rgba(0,0,0,0.2);
+  --shadow-md:  0px 2px 0px 0px rgba(0,0,0,0.4), 0px 2px 4px -1px rgba(0,0,0,0.2);
+  --shadow-lg:  0px 2px 0px 0px rgba(0,0,0,0.4), 0px 4px 6px -1px rgba(0,0,0,0.2);
+  --shadow-xl:  0px 2px 0px 0px rgba(0,0,0,0.4), 0px 8px 10px -1px rgba(0,0,0,0.2);
+  --shadow-2xl: 0px 2px 0px 0px rgba(0,0,0,0.5);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border:  hsl(from hsl(var(--sidebar-accent))  h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border:         hsl(from hsl(var(--primary))          h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border:       hsl(from hsl(var(--secondary))        h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border:           hsl(from hsl(var(--muted))            h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border:          hsl(from hsl(var(--accent))           h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border:     hsl(from hsl(var(--destructive))      h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html {
+    transition: background-color 0.3s ease, color 0.3s ease;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--gis-bg);
+    color: var(--gis-text);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATION KEYFRAMES
+══════════════════════════════════════════════ */
+@layer utilities {
+
+  /* Marquee */
+  @keyframes gis-marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes gis-ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Scroll bob */
+  @keyframes gis-hero-bob {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(10px); }
+  }
+
+  /* Radar sweep */
+  @keyframes gis-radar-sweep {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Radar ring pulse */
+  @keyframes gis-radar-ring {
+    0%   { transform: scale(0.3); opacity: 0.8; }
+    100% { transform: scale(1);   opacity: 0; }
+  }
+
+  /* Scan line */
+  @keyframes gis-scan-line {
+    0%   { transform: translateY(-100%); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  /* Glow pulse */
+  @keyframes gis-glow-pulse {
+    0%, 100% { box-shadow: 0 0 16px rgba(211, 168, 6, 0.25); }
+    50%       { box-shadow: 0 0 40px rgba(211, 168, 6, 0.55), 0 0 80px rgba(211, 168, 6, 0.20); }
+  }
+
+  /* Icon pulse */
+  @keyframes gis-icon-pulse {
+    0%, 100% { transform: scale(1);    opacity: 1; }
+    50%       { transform: scale(1.06); opacity: 0.85; }
+  }
+
+  /* Text shimmer */
+  @keyframes gis-text-shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Blink cursor */
+  @keyframes gis-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  /* Fade up (for JS-driven triggers) */
+  @keyframes gis-fade-up {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Line draw */
+  @keyframes gis-line-draw {
+    from { stroke-dashoffset: 1000; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  /* Counter flicker */
+  @keyframes gis-flicker {
+    0%, 90%, 100% { opacity: 1; }
+    92%           { opacity: 0.6; }
+    94%           { opacity: 1; }
+    96%           { opacity: 0.7; }
+  }
+
+  /* ── Classes ─────────────────────────────── */
+
+  .gis-marquee-track {
+    width: max-content;
+    animation: gis-marquee-scroll 30s linear infinite;
+    will-change: transform;
+  }
+  .gis-marquee-track:hover { animation-play-state: paused; }
+
+  .gis-ticker-track {
+    width: max-content;
+    animation: gis-ticker-scroll 30s linear infinite;
+    will-change: transform;
+  }
+
+  .gis-hero-bob {
+    animation: gis-hero-bob 1.6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .gis-radar-sweep {
+    animation: gis-radar-sweep 4s linear infinite;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .gis-radar-ring {
+    animation: gis-radar-ring 3s ease-out infinite;
+    will-change: transform, opacity;
+  }
+  .gis-radar-ring-2 {
+    animation: gis-radar-ring 3s ease-out infinite 1s;
+  }
+  .gis-radar-ring-3 {
+    animation: gis-radar-ring 3s ease-out infinite 2s;
+  }
+
+  .gis-scan-line {
+    animation: gis-scan-line 6s linear infinite;
+    will-change: transform, opacity;
+  }
+
+  .gis-glow-pulse {
+    animation: gis-glow-pulse 3s ease-in-out infinite;
+  }
+
+  .gis-icon-pulse {
+    animation: gis-icon-pulse 2.5s ease-in-out infinite;
+  }
+
+  .gis-text-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--gis-text) 0%,
+      var(--brand-primary) 40%,
+      var(--gis-text) 80%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gis-text-shimmer 4s linear infinite;
+  }
+
+  .gis-cursor-blink {
+    animation: gis-blink 1s step-start infinite;
+  }
+
+  .gis-fade-up {
+    animation: gis-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .whatsapp-btn {
+    background-color: var(--whatsapp-green);
+    color: var(--whatsapp-text);
+    transition: background-color 200ms ease;
+  }
+  .whatsapp-btn:hover { background-color: var(--whatsapp-green-hover); }
+
+  /* Scrims */
+  .scrim-hero-r   { background: linear-gradient(to right, var(--gis-scrim-92), var(--gis-scrim-65), var(--gis-scrim-25)); }
+  .scrim-hero-t   { background: linear-gradient(to top,   var(--gis-scrim-80), var(--gis-scrim-0),  var(--gis-scrim-35)); }
+  .scrim-card-t   { background: linear-gradient(to top,   var(--gis-scrim-92), var(--gis-scrim-55), var(--gis-scrim-10)); }
+  .scrim-card-t-hover { background: linear-gradient(to top, var(--gis-scrim-92), var(--gis-scrim-45), var(--gis-scrim-10)); }
+  .gis-hover-overlay  { background: linear-gradient(to top, var(--gis-scrim-65), var(--gis-scrim-0),  var(--gis-scrim-0)); }
+  .scrim-project-t    { background: linear-gradient(to top, var(--gis-scrim-92), var(--gis-scrim-45), var(--gis-scrim-0)); }
+
+  /* Service card glow */
+  .service-card-glow:hover {
+    box-shadow: 0 0 30px -5px color-mix(in srgb, var(--gis-gold) 20%, transparent);
+  }
+
+  /* Cyan glow border */
+  .gis-cyan-border-glow {
+    border-color: var(--brand-primary);
+    box-shadow: var(--gis-cyan-glow);
+  }
+
+  /* Scroll-reveal base state */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Elevation helpers */
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+  .toggle-elevate.toggle-elevated::before { background-color: var(--elevate-2); }
+  .border.toggle-elevate::before { inset: -1px; }
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  /* Reading progress bar */
+  .reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* Perspective utility for 3-D carousel */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  /* Marquee / ticker tracks */
+  .gis-marquee-track {
+    animation: gis-marquee 35s linear infinite;
+  }
+  .gis-marquee-track:hover {
+    animation-play-state: paused;
+  }
+  .gis-ticker-track {
+    animation: gis-marquee 28s linear infinite;
+  }
+
+
+  input[type="search"]::-webkit-search-cancel-button { @apply hidden; }
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+}

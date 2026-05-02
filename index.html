@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>GIS Global Integrated Systems</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <!-- Theme bootstrap: apply only cached branding before first paint.
+          Fresh branding is fetched asynchronously by the app after mount. -->
+    <script>
+      (function() {
+        var BRANDING_CACHE_KEY = 'gis_theme_cache';
+        var BRANDING_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+        function isHexColor(value) {
+          return typeof value === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value);
+        }
+
+        function isThemeMode(value) {
+          return value === 'light' || value === 'dark';
+        }
+
+        function isValidBranding(data) {
+          return data
+            && typeof data === 'object'
+            && typeof data.id === 'number'
+            && Number.isFinite(data.id)
+            && isHexColor(data.primaryColor)
+            && isHexColor(data.secondaryColor)
+            && isHexColor(data.accentColor)
+            && isHexColor(data.backgroundLight)
+            && isHexColor(data.backgroundDark)
+            && isHexColor(data.textLight)
+            && isHexColor(data.textDark)
+            && (data.logoUrl === null || typeof data.logoUrl === 'string')
+            && isThemeMode(data.defaultTheme)
+            && typeof data.autoBranding === 'boolean'
+            && typeof data.updatedAt === 'string';
+        }
+
+        function isFreshEntry(entry) {
+          return entry
+            && typeof entry.cachedAt === 'number'
+            && Number.isFinite(entry.cachedAt)
+            && Date.now() - entry.cachedAt <= BRANDING_CACHE_MAX_AGE_MS;
+        }
+
+        function applyBranding(b) {
+          document.documentElement.setAttribute('data-theme', b.defaultTheme || 'dark');
+          if (b.primaryColor) document.documentElement.style.setProperty('--brand-primary', b.primaryColor);
+          if (b.secondaryColor) document.documentElement.style.setProperty('--brand-secondary', b.secondaryColor);
+          if (b.accentColor) document.documentElement.style.setProperty('--brand-accent', b.accentColor);
+          if (b.backgroundLight) document.documentElement.style.setProperty('--brand-bg-light', b.backgroundLight);
+          if (b.backgroundDark) document.documentElement.style.setProperty('--brand-bg-dark', b.backgroundDark);
+          if (b.textLight) document.documentElement.style.setProperty('--brand-text-light', b.textLight);
+          if (b.textDark) document.documentElement.style.setProperty('--brand-text-dark', b.textDark);
+        }
+        try {
+          var raw = localStorage.getItem(BRANDING_CACHE_KEY);
+          var entry = raw ? JSON.parse(raw) : null;
+
+          if (isFreshEntry(entry) && isValidBranding(entry.data)) {
+            applyBranding(entry.data);
+          } else {
+            localStorage.removeItem(BRANDING_CACHE_KEY);
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch(e) {
+          try {
+            localStorage.removeItem(BRANDING_CACHE_KEY);
+          } catch (_) {}
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
